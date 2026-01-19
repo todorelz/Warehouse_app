@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+
+{% block title %} Stan magazynu {% endblock %}
+
+{% block content %}
+    <h1> Magazyn</h1>
+    {% if warehouse %}
+    <table>
+            <thead>
+                <tr>
+                    <th>Produkt</th>
+                    <th>Ilość w magazynie</th>
+                </tr>
+            </thead>
+            <body>
+                {% for name, quantity in warehouse %}
+                <tr>
+                    <td> {{name}}</td>
+                    <td>{{quantity}} </td>       
+                    {% endfor %}                
+                </tr>
+            </body>
+    </table>
+    {% else %}
+    <h2> Brak produktów w magazynie </h2>
+    {% endif %}
+    <br>
+    <a href="/">powrót</a>
+{% endblock %}
+

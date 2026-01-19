@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+
+{% block title %} Formularz zakupowy {% endblock %}
+
+{% block content %}
+   
+    {% if message %}
+    <h1> {{message}}</h1>
+    {% endif %}
+
+    <form method="post" action="/purchase/add" style="display:flex">
+    
+        <label>Nazwa produktu <input name="nazwa_produktu" placeholder="pomidor ogórek marchew" required></label><br>
+        <label>Cena zakupu <input name="cena_zakupu" placeholder="cena w PLN" reguired></label><br>
+        <label>Ilość sztuk <input name="ilosc_sztuk" placeholder="ilość w sztukach" required></label><br>
+        <button type="submit">Zapisz</button>
+       
+    </form>
+    <a href="/">powrót</a>
+{% endblock %}

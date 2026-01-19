@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+
+{% block title %} Formularz sprzedażowy {% endblock %}
+
+{% block content %}
+    {% if message %}
+    <h1> {{message}}</h1>
+    
+    {% else %}
+    <form method="post" action="/sell/add" style="display:flex">
+      
+        <label>Nazwa produktu 
+                <select name="product_id"  required>
+                    <!-- <option value="" selected disabled> Wybierz produkt </option> - do wyświetlania pierwszego/pustego wiersza w liście wybieralnej-->
+                    {% for product in products_zmienna%}
+                        <option value={{product.id}}> {{product.name}}</option>
+                    {% endfor %}
+                </select>    
+        </label>
+        <label>Cena sprzedaży <input name="cena_sprzedazy" placeholder="cena w PLN" reguired></label><br>
+        <label>Ilość sztuk <input name="ilosc_sztuk" placeholder="ilość w sztukach" required></label><br>
+        <button type="submit">Zapisz</button>
+    </form>
+    
+    {% endif %}
+    <a href="/">powrót</a>
+{% endblock %}
